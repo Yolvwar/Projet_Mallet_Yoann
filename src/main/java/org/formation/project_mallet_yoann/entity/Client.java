@@ -19,11 +19,11 @@ public class Client {
     private String town;
     private String phone;
 
-    @OneToOne(cascade = CascadeType.ALL)
+    @OneToOne(cascade = {CascadeType.PERSIST, CascadeType.REMOVE})
     @JoinColumn(name = "curr_account_id", unique = true)
     private CurrentAccount currentAccount;
 
-    @OneToOne(cascade = CascadeType.ALL)
+    @OneToOne(cascade = CascadeType.REMOVE)
     @JoinColumn(name = "saving_account_id", unique = true)
     private SavingAccount savingAccount;
 
