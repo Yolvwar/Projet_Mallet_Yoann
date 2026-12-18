@@ -6,6 +6,7 @@ import org.formation.project_mallet_yoann.dto.ClientDto;
 import org.formation.project_mallet_yoann.dto.ClientUpdateDto;
 import org.formation.project_mallet_yoann.entity.Client;
 import org.formation.project_mallet_yoann.entity.CurrentAccount;
+import org.formation.project_mallet_yoann.exception.AccountNotEmptyException;
 import org.formation.project_mallet_yoann.mapper.ClientMapper;
 import org.formation.project_mallet_yoann.repository.ClientRepository;
 import org.springframework.stereotype.Service;
@@ -61,7 +62,12 @@ public class ClientServiceImpl implements ClientService {
         if (client.isEmpty()) {
             return false;
         }
-        repository.delete(client.get());
+        Client existing = client.get();
+        if ((existing.getCurrentAccount() != null && existing.getCurrentAccount().getBalance() != 0)
+                || (existing.getSavingAccount() != null && existing.getSavingAccount().getBalance() != 0)) {
+            throw new AccountNotEmptyException();
+        }
+        repository.delete(existing);
         return true;
     }
 }

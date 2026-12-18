@@ -1,5 +1,6 @@
 package org.formation.project_mallet_yoann.controller;
 
+import org.formation.project_mallet_yoann.exception.AccountNotEmptyException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.validation.FieldError;
@@ -13,6 +14,11 @@ import java.util.stream.Collectors;
 
 @RestControllerAdvice
 public class ControllerExceptionHandler {
+
+    @ExceptionHandler(AccountNotEmptyException.class)
+    public ProblemDetail handleAccountNotEmpty(AccountNotEmptyException exception) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, exception.getMessage());
+    }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ProblemDetail handleValidationException(MethodArgumentNotValidException exception) {
