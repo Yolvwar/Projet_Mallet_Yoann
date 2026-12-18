@@ -5,6 +5,7 @@ import org.formation.project_mallet_yoann.dto.ClientCreateDto;
 import org.formation.project_mallet_yoann.dto.ClientDto;
 import org.formation.project_mallet_yoann.dto.ClientUpdateDto;
 import org.formation.project_mallet_yoann.entity.Client;
+import org.formation.project_mallet_yoann.entity.CurrentAccount;
 import org.formation.project_mallet_yoann.mapper.ClientMapper;
 import org.formation.project_mallet_yoann.repository.ClientRepository;
 import org.springframework.stereotype.Service;
@@ -12,6 +13,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.Date;
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -34,7 +37,12 @@ public class ClientServiceImpl implements ClientService {
     @Override
     @Transactional
     public ClientDto create(ClientCreateDto dto) {
-        return mapper.toDto(repository.save(mapper.toEntity(dto)));
+        Client client = mapper.toEntity(dto);
+        CurrentAccount account = new CurrentAccount();
+        account.setAccountNumber(UUID.randomUUID().toString());
+        account.setCreatedAt(new Date());
+        client.setCurrentAccount(account);
+        return mapper.toDto(repository.save(client));
     }
 
     @Override
