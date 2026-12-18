@@ -1,10 +1,12 @@
 package org.formation.project_mallet_yoann.entity;
 
 import jakarta.persistence.*;
+import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @Entity
 @NoArgsConstructor
+@Data
 public class Client {
 
     @Id
