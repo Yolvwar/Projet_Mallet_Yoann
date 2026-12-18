@@ -1,9 +1,6 @@
 package org.formation.project_mallet_yoann.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.*;
 import lombok.NoArgsConstructor;
 
 @Entity
@@ -20,6 +17,13 @@ public class Client {
     private String town;
     private String phone;
 
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "curr_account_id", unique = true)
+    private CurrentAccount currentAccount;
+
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "saving_account_id", unique = true)
+    private SavingAccount savingAccount;
 
     public Client(String name, String firstname, String address, String postal_code, String town, String phone) {
         this.name = name;
